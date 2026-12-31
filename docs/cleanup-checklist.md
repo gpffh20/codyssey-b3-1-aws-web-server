@@ -39,4 +39,4 @@ EC2 → Security Group·Key Pair → Internet Gateway → Subnet → Route Table
 
 EC2가 `terminated`이고 나머지가 모두 `없음`이면 정리된 것이다. 종료된 EC2는 일정 시간이 지나면 목록에서 사라져 `없음`으로 표시된다.
 
-![정리 확인 결과](screenshots/10-cleanup-verified)
+![정리 확인 결과](screenshots/10-cleanup-verified.png)
