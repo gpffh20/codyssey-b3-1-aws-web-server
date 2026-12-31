@@ -5,7 +5,7 @@ AWS 서울 리전에 VPC 네트워크를 직접 구성하고, EC2의 Nginx로 �
 ## 외부 접속 검증
 
 - **선택한 방식:** A (브라우저 접속)
-- **접속 URL:** http://13.125.107.22
+- **접속 URL:** `http://13.125.107.22` (2026-12-31 리소스 정리 후 접속 종료)
 - **상태 점검:** `GET /health` → `200`, `OK`
 
 ![브라우저 외부 접속 결과](docs/screenshots/07-external-browser.png)
@@ -59,8 +59,10 @@ AWS 서울 리전에 VPC 네트워크를 직접 구성하고, EC2의 Nginx로 �
 ├── nginx/b3-1.conf        # Nginx 사이트 설정
 ├── docs/
 │   ├── architecture.png   # 아키텍처 다이어그램
+│   ├── cleanup-checklist.md  # 리소스 정리 기록
 │   ├── iam-policy.json    # IAM 최소 권한 정책
 │   └── screenshots/       # 검증 화면
+├── scripts/check-cleanup.sh  # 잔여 리소스 조회
 └── README.md
 ```
 
@@ -190,3 +192,5 @@ aws ec2 delete-subnet --subnet-id "$SUBNET_ID"
 aws ec2 delete-route-table --route-table-id "$RTB_ID"
 aws ec2 delete-vpc --vpc-id "$VPC_ID"
 ```
+
+정리 결과는 [리소스 정리 체크리스트](docs/cleanup-checklist.md)에 기록했습니다. 남은 리소스는 `./scripts/check-cleanup.sh`로 조회합니다.
